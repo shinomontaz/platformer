@@ -170,23 +170,27 @@ func newAncient() *statemachine.Machine {
 	m.Set(state.MELEE, statemachine.Transition{})
 	m.Set(state.RANGED, statemachine.Transition{})
 	m.Set(state.TELEPORT, statemachine.Transition{})
+	m.Set(state.MELEEMOVE, statemachine.Transition{})
 	m.Set(state.STAND, statemachine.Transition{
 		List: map[int]int{
-			events.RANGED:   state.RANGED,
-			events.MELEE:    state.MELEE,
-			events.TELEPORT: state.TELEPORT,
+			events.RANGED:    state.RANGED,
+			events.MELEE:     state.MELEE,
+			events.TELEPORT:  state.TELEPORT,
+			events.MELEEMOVE: state.MELEEMOVE,
 		},
 	})
 	m.Set(state.IDLE, statemachine.Transition{
 		List: map[int]int{
-			events.RANGED: state.RANGED,
-			events.MELEE:  state.MELEE,
+			events.RANGED:    state.RANGED,
+			events.MELEE:     state.MELEE,
+			events.MELEEMOVE: state.MELEEMOVE,
 		},
 	})
 	m.Set(state.WALK, statemachine.Transition{
 		List: map[int]int{
-			events.MELEE:    state.MELEE,
-			events.TELEPORT: state.TELEPORT,
+			events.MELEE:     state.MELEE,
+			events.TELEPORT:  state.TELEPORT,
+			events.MELEEMOVE: state.MELEEMOVE,
 		},
 	})
 

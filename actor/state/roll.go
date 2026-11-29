@@ -32,6 +32,8 @@ func NewRoll(a Actor, an Animater) *Roll {
 }
 
 func (s *Roll) Start() {
+	s.a.AddSound("dodgeroll")
+
 	s.animSpriteNum = 0
 	s.a.Inform(events.BUSY)
 	s.counter = 0

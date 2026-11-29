@@ -616,11 +616,11 @@
             ]
             },
             {
-            "name": "meleedown",
-            "group": [
+                "name": "meleemove",
+                "group": [
                 {
-                    "name": "attack2",
-                    "file":"bosses/ancient/Ancient_attack4.png",
+                    "name": "attack1",
+                    "file":"bosses/ancient/Ancient_attack1.png",
                     "frames": [4, 0, 4]
                 }
             ]

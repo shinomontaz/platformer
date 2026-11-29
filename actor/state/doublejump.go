@@ -1,7 +1,6 @@
 package state
 
 import (
-	"fmt"
 	"math"
 
 	"github.com/shinomontaz/pixel"
@@ -32,7 +31,7 @@ func NewDoubleJump(a Actor, an Animater) *DoubleJump {
 }
 
 func (s *DoubleJump) Start() {
-	fmt.Println("DOUBLEJUMP start!")
+	s.a.AddSound("doublejump")
 	s.DoubleJumpLimit = 1.0
 	s.animSpriteNum = 0
 	s.counter = 0

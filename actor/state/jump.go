@@ -1,7 +1,6 @@
 package state
 
 import (
-	"fmt"
 	"math"
 	"platformer/events"
 
@@ -31,7 +30,6 @@ func NewJump(a Actor, an Animater) *Jump {
 }
 
 func (s *Jump) Start() {
-	fmt.Println("state jump")
 	//	s.a.Inform(events.BUSY)
 	s.jumpLimit = 1.0
 	s.animSpriteNum = 0

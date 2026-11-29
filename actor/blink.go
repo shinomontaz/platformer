@@ -93,5 +93,6 @@ func (a *Actor) Blink(avoid pixel.Vec, maxRise float64) (pixel.Vec, bool) {
 	}
 	moved := spot.Sub(a.rect.Center())
 	a.Teleport(spot)
+
 	return moved, true
 }

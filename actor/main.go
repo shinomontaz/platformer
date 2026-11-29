@@ -558,7 +558,14 @@ func (a *Actor) AddSound(event string) {
 	if s, ok := a.sounds[event]; ok {
 		// select random sound
 		i := int(math.Round(rand.Float64() * float64(len(s.List)-1)))
-		sound.AddEffect(s.List[i], a.rect.Center())
+
+		if event == "idle" {
+			sound.AddEffect(s.List[i], a.rect.Center())
+
+			return
+		}
+
+		sound.AddSignal(s.List[i])
 	}
 }
 
@@ -644,10 +651,10 @@ func (a *Actor) OnKill() {
 		return
 	}
 	// create random velocity vec
-	rnd := float64(int(rand.Float64()*10.0) - 5)
-	y := 100.0 * rnd
+	vx := 40*rand.Float64() - 20   // −20..+20
+	vy := 100 + 140*rand.Float64() // +100..+240, всегда ВВЕРХ
 	for _, okh := range a.onkill {
-		okh(a.rect.Center(), pixel.V(30*float64(int(rand.Float64()*10.0)-5), y))
+		okh(a.rect.Center(), pixel.V(vx, vy))
 	}
 }
 

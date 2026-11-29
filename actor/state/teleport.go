@@ -43,6 +43,8 @@ func NewTeleport(a Actor, an Animater) *Teleport {
 }
 
 func (s *Teleport) Start() {
+	s.a.AddSound("teleport")
+	s.a.AddSound("blink")
 	s.time = 0.0
 	if s.sprite == nil {
 		s.sprite = pixel.NewSprite(nil, pixel.Rect{})

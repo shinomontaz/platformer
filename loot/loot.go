@@ -55,8 +55,10 @@ func New(id int, anim common.Animater, rect pixel.Rect, opts ...Option) *Loot {
 
 		physics.WithGravity(a.grav),
 		physics.WithMass(a.mass),
-		physics.WithRigidityBottom(0.3),
+		physics.WithRigidityBottom(0.9),
+		physics.WithFriction(0.15),
 	) // TODO does we really need phys to know run and walk speeds?
+	p.SetVel(a.vel)
 	a.phys = p
 
 	return a

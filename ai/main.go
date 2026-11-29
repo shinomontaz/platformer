@@ -32,6 +32,9 @@ type Ai struct {
 
 	debug     bool
 	debugTick float64
+
+	clock   float64                  // время жизни AI, сек
+	readyAt map[*actor.Skill]float64 // когда навык снова доступен
 }
 
 func parseReaction(s string) ReactionType {
@@ -312,6 +315,10 @@ func Update(dt float64) {
 }
 
 func (a *Ai) Update(dt float64) {
+	a.clock += dt
+	if a.debug {
+		a.debugTick -= dt
+	}
 	a.state.Update(dt)
 }
 
@@ -395,7 +402,18 @@ func (a *Ai) sees(t target) bool {
 	return a.w.IsSee(a.obj.GetRect().Center(), t.hr.Center())
 }
 
+func (a *Ai) markUsed(sk *actor.Skill) {
+	if a.readyAt == nil {
+		a.readyAt = make(map[*actor.Skill]float64)
+	}
+	a.readyAt[sk] = a.clock + sk.Cooldown
+}
+
 func (a *Ai) canUse(sk *actor.Skill, t target) bool {
+	if a.clock < a.readyAt[sk] { // навык на кулдауне
+		return false
+	}
+
 	if d := float64(sk.GetDir()); d*t.dx < 0 {
 		return false // направленный навык смотрит не туда
 	}

@@ -11,5 +11,12 @@
         "variants": [
             "Get lost, I'am busy!"
         ]
-    }
+    },
+    {
+    "class": "locked",
+    "variants": [
+        "Locked. I need a key.",
+        "Hmm... locked tight. Need a key."
+    ]
+}
 ]

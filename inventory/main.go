@@ -28,6 +28,11 @@ func Init(l *common.Loader) {
 	atlasbig = text.NewAtlas(common.GetFont("regular32"), text.ASCII)
 }
 
+func HaveKey() bool {
+	_, ok := list[loot.KEY]
+	return ok
+}
+
 func HaveCoins() bool {
 	_, ok := list[loot.COIN]
 	return ok
@@ -42,10 +47,20 @@ func GetCoins() int {
 	return coins
 }
 
+func UseKey() {
+	if _, ok := list[loot.KEY]; ok {
+		list[loot.KEY]--
+		if list[loot.KEY] == 0 {
+			delete(list, loot.KEY)
+		}
+	}
+}
+
 func PayCoins(n int) {
 	if _, ok := list[loot.COIN]; ok {
-		for i := 0; i < n; i++ {
+		for range n {
 			if list[loot.COIN] == 0 {
+				delete(list, loot.COIN)
 				break
 			}
 			list[loot.COIN]--

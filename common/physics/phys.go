@@ -115,10 +115,16 @@ func (p *Phys) Update(dt float64, objs []common.O) {
 	dt = math.Min(dt, 0.1)
 
 	// опора не запоминается, а проверяется: тело могли перенести не через скорость
-	if p.isground && !p.supported() {
-		p.isground = false
-		p.groundObj = nil
-		p.groundPhys = nil
+	if p.isground {
+		if p.supported() {
+			// стоим на опоре: прижимаемся к её верхней грани — едем вместе с ней по вертикали
+			r := p.groundObj.Rect()
+			p.rect = p.rect.Moved(pixel.V(0, r.Max.Y-p.rect.Min.Y))
+		} else {
+			p.isground = false
+			p.groundObj = nil
+			p.groundPhys = nil
+		}
 	}
 
 	// 1. Трение (для частиц и снарядов)
@@ -213,7 +219,7 @@ func (p *Phys) StepPrediction(v pixel.Vec) (float64, pixel.Vec, pixel.Vec, commo
 
 				collisiontimes = append(collisiontimes, coltime)
 				if n.Y > 0 {
-					l := math.Min(rect.Min.X, p.rect.Min.X)
+					l := math.Max(rect.Min.X, p.rect.Min.X)
 					r := math.Min(rect.Max.X, p.rect.Max.X)
 					ground = (r - l) / p.rect.W()
 					gObj = obj
@@ -279,6 +285,10 @@ func (p *Phys) supported() bool {
 		return false
 	}
 	r := p.groundObj.Rect()
-	return math.Abs(r.Max.Y-p.rect.Min.Y) < 2 &&
+	tol := 2.0
+	if p.groundPhys != nil {
+		tol = 8.0 // движущаяся опора (черепаха) — качается
+	}
+	return math.Abs(r.Max.Y-p.rect.Min.Y) < tol &&
 		r.Min.X < p.rect.Max.X && r.Max.X > p.rect.Min.X
 }

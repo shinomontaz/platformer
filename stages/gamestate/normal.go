@@ -1,7 +1,6 @@
 package gamestate
 
 import (
-	"fmt"
 	"platformer/actor"
 	"platformer/ai"
 	"platformer/bindings"
@@ -96,7 +95,6 @@ func (n *Normal) KeyAction(key pixelgl.Button) {
 func (n *Normal) EventAction(e int) {
 	switch e {
 	case events.GAMEVENT_DIE: // from hero
-		fmt.Println("handle event DIE")
 		n.game.SetState(DEAD)
 		//	case events.INTERACT: // from hero
 		//		fmt.Println("handle event INTERACT")

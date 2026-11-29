@@ -74,6 +74,7 @@ func (s *StateAttack) Update(dt float64) {
 	for _, k := range sk.Keys {
 		s.ai.obj.KeyAction(bindings.Active.GetBinding(k))
 	}
+	s.ai.markUsed(sk)
 	s.used = true
 	s.cooldownTimer = 0.2
 	//	s.cooldownTimer = sk.Cooldown

@@ -194,15 +194,17 @@
         "margin": 0,
         "mass": 5,
         "jump": 0,
-        "walk": 70,
-        "run": 50,
+        "walk": 100,
+        "run": 100,
         "body": "undead",
         "hurt_reaction": "random",
         "skills": [
            "ancientbolt",
            "boss_melee",
            "boss_meleedown",
-           "teleport"
+           "teleport",
+           "boss_meleemove_left",
+           "boss_meleemove_right"
         ]
     },
     {

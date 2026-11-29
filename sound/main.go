@@ -135,6 +135,24 @@ func Update(pos pixel.Vec) {
 	currEffects = currEffects[:i]
 }
 
+// AddSignal — звук-сигнал игроку: играется на полной громкости,
+// не зависит от расстояния до источника (выстрелы, касты, телепорты —
+// игрок должен СЛЫШАТЬ угрозу, а не аудиокартину вокруг себя).
+func AddSignal(name string) {
+	bfr, ok := soundeffects[name]
+	if !ok || bfr.buff == nil {
+		return
+	}
+	eft := bfr.buff.Streamer(0, bfr.buff.Len())
+	vol := &effects.Volume{
+		Base:     volEffects.Base,
+		Streamer: eft,
+		Volume:   volEffects.Volume,
+		Silent:   volEffects.Silent,
+	}
+	speaker.Play(vol)
+}
+
 func AddEffect(name string, pos pixel.Vec) {
 	l := pixel.L(listener, pos).Len()
 	if l > 500 {

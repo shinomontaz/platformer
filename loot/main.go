@@ -42,7 +42,6 @@ func AddCoin(pos, vel pixel.Vec) {
 
 	l.Move(pos)
 	add(l)
-	fmt.Println("add coin", pos)
 }
 
 func AddKey(pos, vel pixel.Vec) {
@@ -94,13 +93,16 @@ func Collect(hero common.Actorer) []*Loot {
 	}
 	i := 0
 	for _, l := range list {
-		if (l.vel.X == 0 && l.vel.Y == 0) && l.rect.Intersects(hero.GetRect()) {
+		if l.counter > 0.4 && l.rect.Intersects(hero.GetRect()) {
 			collected = append(collected, l)
+			l.AddSound("collect")
+
 			continue
 		}
 		i++
 	}
 	list = list[:i]
+
 	return collected
 }
 

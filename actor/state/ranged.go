@@ -34,6 +34,7 @@ func NewRanged(a Actor, an Animater) *Ranged {
 }
 
 func (s *Ranged) Start() {
+	s.a.AddSound("ranged")
 	s.striked = false
 	s.animSpriteNum = 0
 	s.a.Inform(events.BUSY)

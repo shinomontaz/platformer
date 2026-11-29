@@ -59,6 +59,7 @@
         "name": "shamanbolt",
         "max": 250,
         "min": 50,
+        "ttl": 5,
         "weight": 1,
         "keys": ["ctrl"],
         "cooldown": 1
@@ -68,6 +69,7 @@
         "name": "deathbolt",
         "max": 250,
         "min": 50,
+        "ttl": 3,
         "weight": 1,
         "keys": ["ctrl"],
         "cooldown": 1
@@ -87,6 +89,7 @@
         "action": "ranged",
         "max": 200,
         "min": 25,
+        "ttl": 5,
         "weight": 1,
         "keys": ["ctrl"],
         "trace": 0.1,
@@ -96,7 +99,7 @@
         "type": "ranged",
         "name": "ancientbolt",
         "max": 200,
-        "min": 25,
+        "min": 100,
         "weight": 1,
         "power": 1,
         "spawn": [24, -18],
@@ -150,8 +153,8 @@
     {
         "type": "meleemove",
         "name": "boss_meleemove_left",
-        "max": 300,
-        "min": 50,
+        "max": 120,
+        "min": 25,
         "weight": 1,
         "speed": 180,
         "dir": -1,
@@ -163,8 +166,8 @@
     {
         "type": "meleemove",
         "name": "boss_meleemove_right",
-        "max": 300,
-        "min": 50,
+        "max": 120,
+        "min": 25,
         "weight": 1,
         "speed": 180,
         "dir": 1,
@@ -176,9 +179,9 @@
     {
         "type": "teleport",
         "name": "teleport",
-        "min": 50,
-        "max": 300,
-        "weight": 2,
+        "min": 0,
+        "max": 50,
+        "weight": 1,
         "keys": ["ctrl", "up"],
         "cooldown": 3
     }

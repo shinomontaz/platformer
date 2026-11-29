@@ -168,7 +168,18 @@ func (g *Game) Init() {
 				phrasesClass := o.Properties.GetString("phrasesClass")
 				npc.SetOnInteract(func(a *actor.Actor) { talks.AddPhrase(a.GetRect().Min, phrasesClass) })
 			} else if interact_type == "die" {
-				npc.SetOnInteract(func(a *actor.Actor) { a.Kill() })
+				required := o.Properties.GetString("required")
+				npc.SetOnInteract(func(a *actor.Actor) {
+					if required != "" && !inventory.HaveKey() {
+						talks.AddPhrase(a.GetRect().Min, "locked")
+
+						return
+					}
+					if required == "key" {
+						inventory.UseKey() // ключ тратится на вскрытие
+					}
+					a.Kill()
+				})
 			} else if interact_type == "dialog" {
 				dialog_id := o.Properties.GetInt("dialog")
 				npc.SetOnInteract(func(a *actor.Actor) {

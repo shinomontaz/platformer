@@ -21,10 +21,27 @@
             {
                 "type": "jump",
                 "list": [
+                    "sounds/effects/mixkit-quick-jump-arcade-game-239.wav"
+                ]
+            },
+            {
+                "type": "doublejump",
+                "list": [
                     "sounds/effects/mixkit-player-jumping-in-a-video-game-2043.wav"
                 ]
-            }
-    
+            },
+            {
+                "type": "teleport",
+                "list": [
+                    "sounds/effects/magic/mixkit-spell-waves-874.wav"
+                ]
+            },
+            {
+                "type": "dodgeroll",
+                "list": [
+                    "sounds/effects/mixkit-explainer-video-game-alert-sweep-236.wav"
+                ]
+            }       
         ]
     },
     {
@@ -64,6 +81,11 @@
                 ]
             },
             {
+                "type": "cast",
+                "list": [
+                    "sounds/effects/magic/mixkit-magic-bubbles-spell-2999.wav"
+                ]
+            },            {
                 "type":"idle",
                 "list": [
                     "sounds/effects/scream/mixkit-zombie-monster-growl-1973.wav",
@@ -80,6 +102,42 @@
             }
         ]
        
+    },
+    {
+    "type": "goblin_melee",
+    "list": [
+        { "type": "melee", "list": ["sounds/effects/mixkit-weak-fast-blow-2145.wav", "sounds/effects/mixkit-impact-of-a-blow-2150.wav"] },
+        { "type": "hit",   "list": ["sounds/effects/scream/mixkit-exclamation-of-pain-from-a-zombie-2207.wav"] }
+    ]
+    },
+    {
+        "type": "goblin_melee2",
+        "list": [
+            { "type": "melee", "list": ["sounds/effects/mixkit-fast-blow-2144.wav", "sounds/effects/mixkit-impact-of-a-blow-2150.wav"] },
+            { "type": "hit",   "list": ["sounds/effects/mixkit-cartoon-blood-and-gore-hit-726.wav"] }
+        ]
+    },
+    {
+        "type": "goblin_range",
+        "list": [
+            { "type": "ranged", "list": ["sounds/effects/magic/mixkit-magic-bubbles-spell-2999.wav"] },
+            { "type": "hit",    "list": ["sounds/effects/scream/mixkit-exclamation-of-pain-from-a-zombie-2207.wav"] }
+        ]
+    },
+    {
+        "type": "goblin_range2",
+        "list": [
+            { "type": "ranged", "list": ["sounds/effects/magic/mixkit-magic-bubbles-spell-2999.wav"] },
+            { "type": "hit",    "list": ["sounds/effects/mixkit-sword-cutting-flesh-2788.wav"] }
+        ]
+    },
+    {
+        "type": "goblin_mage",
+        "list": [
+            { "type": "ranged", "list": ["sounds/effects/magic/mixkit-magic-bubbles-spell-2999.wav"] },
+            { "type": "cast",   "list": ["sounds/effects/magic/mixkit-spell-waves-874.wav"] },
+            { "type": "hit",    "list": ["sounds/effects/scream/mixkit-monster-hiss-1964.wav"] }
+        ]
     },
     {
         "type": "bigbloated",
@@ -106,6 +164,53 @@
             }
         ]
     },
+    {
+        "type": "ancient",
+        "list": [
+            {
+                "type": "melee",
+                "list": [
+                    "sounds/effects/mixkit-arcade-retro-laser-223.wav"
+                ]
+            },
+            {
+                "type": "ranged",
+                "list": [
+                    "sounds/effects/magic/mixkit-magic-bubbles-spell-2999.wav"
+                ]
+            },
+            {
+                "type": "cast",
+                "list": [
+                    "sounds/effects/magic/mixkit-spell-waves-874.wav"
+                ]
+            },
+            {
+                "type": "blink",
+                "list": [
+                    "sounds/effects/magic/mixkit-magic-bubbles-spell-2999.wav"
+                ]
+            },
+            {
+                "type": "hit",
+                "list": [
+                    "sounds/effects/mixkit-electronic-retro-block-hit-2185.wav"
+                ]
+            }
+        ]
+    },
+{
+    "type": "coin",
+    "list": [
+        { "type": "collect", "list": ["sounds/effects/mixkit-unlock-game-notification-253.wav"] }
+    ]
+},
+{
+    "type": "key",
+    "list": [
+        { "type": "collect", "list": ["sounds/effects/mixkit-video-game-treasure-2066.wav"] }
+    ]
+},
     {
         "type": "magic",
         "list": [

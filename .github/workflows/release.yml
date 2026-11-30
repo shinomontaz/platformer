@@ -51,10 +51,10 @@ jobs:
 
     steps:
     - name: Checkout code
-      uses: actions/checkout@v4
+      uses: actions/checkout@v5
 
     - name: Set up Go
-      uses: actions/setup-go@v5
+      uses: actions/setup-go@v6
       with:
         go-version: '1.24'
 
@@ -118,7 +118,7 @@ jobs:
         cp platformer game.dat start.cfg runtime.cfg README.md dist/
 
     - name: Upload itch artifact
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v6
       with:
         name: itch-${{ matrix.name }}
         path: dist/
@@ -148,13 +148,13 @@ jobs:
       ITCH_GAME: cyberden/hook-tale
     steps:
     - name: Download builds
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         path: itch
 
     - name: Install butler
       run: |
-        curl -L -o butler.zip https://broth.itch.ovh/butler/linux-amd64/LATEST/archive/default
+        curl -fL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
         unzip -q butler.zip -d butler-bin
         chmod +x butler-bin/butler
         echo "$PWD/butler-bin" >> "$GITHUB_PATH"

@@ -23,6 +23,7 @@ const (
 	BARRIER
 	WATER
 	OBJECT
+	PLATFORM // без тени
 )
 
 type Animater interface {

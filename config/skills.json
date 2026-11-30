@@ -7,7 +7,7 @@
         "weight": 1,
         "hitbox": [10, -5, 20, 5],
         "keys": ["ctrl"],
-        "cooldown": 0.5
+        "cooldown": 1
     },
     {
         "type": "meleemove",
@@ -15,7 +15,7 @@
         "speed": 180,
         "hitbox": [5, -5, 15, 5],
         "keys": ["ctrl", "left"],
-        "cooldown": 1
+        "cooldown": 3
     },
     {
         "type": "meleemove",
@@ -23,7 +23,7 @@
         "speed": 180,
         "hitbox": [5, -5, 15, 5],
         "keys": ["ctrl", "right"],
-        "cooldown": 1
+        "cooldown": 3
     },
     {
         "type": "roll",
@@ -62,7 +62,7 @@
         "ttl": 5,
         "weight": 1,
         "keys": ["ctrl"],
-        "cooldown": 1
+        "cooldown": 2
     },
     {
         "type": "ranged",
@@ -72,7 +72,7 @@
         "ttl": 3,
         "weight": 1,
         "keys": ["ctrl"],
-        "cooldown": 1
+        "cooldown": 1.5
     },
     {
         "type": "ranged",
@@ -80,6 +80,7 @@
         "max": 200,
         "min": 30,
         "weight": 1,
+        "ttl": 5,
         "keys": ["ctrl"],
         "cooldown": 1.5
     },
@@ -128,7 +129,7 @@
         "weight": 1,
         "hitbox": [20, -5, 36, 10],
         "keys": ["ctrl"],
-        "cooldown": 0.5
+        "cooldown": 1
     },
     {
         "type": "meleedown",
@@ -148,7 +149,7 @@
         "weight": 1,
         "hitbox": [20, -5, 36, 10],
         "keys": ["ctrl"],
-        "cooldown": 0.5
+        "cooldown": 1
     },
     {
         "type": "meleemove",

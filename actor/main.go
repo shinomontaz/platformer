@@ -604,17 +604,23 @@ func (a *Actor) Hit(vec pixel.Vec, power int) {
 		return
 	}
 
-	if id := a.state.GetId(); id == state.ROLL || id == state.TELEPORT {
+	if id := a.state.GetId(); id == state.ROLL || id == state.TELEPORT || id == state.HIT {
 		return
 	}
 
 	// Отброс: power=0 если жертва тяжелее атакующего (вычислено в hitbox.go)
-	if a.mass/10 < float64(power) {
-		v := pixel.V(vec.X*5*float64(power)*a.walkspeed, a.grav*float64(power)*0.1)
-		a.phys.SetVel(v)
-		if a.onhit != nil {
-			a.onhit(a.rect.Center(), v)
-		}
+	// if a.mass/10 < float64(power) {
+	// 	v := pixel.V(vec.X*5*float64(power)*a.walkspeed, a.grav*float64(power)*0.1)
+	// 	a.phys.SetVel(v)
+	// 	if a.onhit != nil {
+	// 		a.onhit(a.rect.Center(), v)
+	// 	}
+	// }
+	push := 50 + 300*float64(power)/a.mass
+	v := pixel.V(vec.X*push, 120)
+	a.phys.SetVel(v)
+	if a.onhit != nil {
+		a.onhit(a.rect.Center(), v)
 	}
 
 	a.hp -= power

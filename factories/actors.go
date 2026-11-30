@@ -48,7 +48,7 @@ func correctBbox(prof config.Profile) pixel.Rect {
 }
 
 func NewActor(prof config.Profile, w actor.Worlder) *actor.Actor {
-	st := Machine(prof.Type)
+	st := Machine(prof)
 	bbox := correctBbox(prof)
 	playerRect := pixel.R(0, 0, prof.Width, prof.Height)
 

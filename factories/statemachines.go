@@ -3,25 +3,17 @@ package factories
 import (
 	"platformer/actor/state"
 	"platformer/actor/statemachine"
+	"platformer/animation"
+	"platformer/config"
 	"platformer/events"
 )
 
-func Machine(name string) *statemachine.Machine {
-	switch name {
+func Machine(prof config.Profile) *statemachine.Machine {
+	switch prof.Type {
 	case "player":
 		return newPlayer()
-	case "deceased":
-		return newDeceased()
-	case "goblin_mage":
-		return newMage()
-	case "goblin_range":
-		fallthrough
-	case "goblin_range2":
-		return newRanged()
-	case "ancient":
-		return newAncient()
 	default:
-		return newEnemy()
+		return newEnemy(prof)
 	}
 }
 
@@ -62,137 +54,46 @@ func newPlayer() *statemachine.Machine {
 	return &m
 }
 
-func newEnemy() *statemachine.Machine {
-	m := statemachine.New()
+// по типу навыка — какое событие и в какое состояние
+var skillTransitions = map[string][2]int{
+	"melee":     {events.MELEE, state.MELEE},
+	"meleedown": {events.MELEE, state.MELEE},
+	"meleemove": {events.MELEEMOVE, state.MELEEMOVE},
+	"ranged":    {events.RANGED, state.RANGED},
+}
 
-	m.Set(state.MELEE, statemachine.Transition{})
-	m.Set(state.MELEEMOVE, statemachine.Transition{})
+func newEnemy(prof config.Profile) *statemachine.Machine {
+	m := statemachine.New()
 	m.Set(state.SWIM, statemachine.Transition{})
-	m.Set(state.STAND, statemachine.Transition{
-		List: map[int]int{
-			events.MELEE:     state.MELEE,
-			events.MELEEMOVE: state.MELEEMOVE,
-		},
-	})
-	m.Set(state.IDLE, statemachine.Transition{
-		List: map[int]int{
-			events.MELEE:     state.MELEE,
-			events.MELEEMOVE: state.MELEEMOVE,
-		},
-	})
-	m.Set(state.WALK, statemachine.Transition{
-		List: map[int]int{
-			events.MELEEMOVE: state.MELEEMOVE,
-		},
-	})
 
-	return &m
-}
+	attacks := map[int]int{}
+	for _, sk := range prof.Skills {
+		tr, ok := skillTransitions[sk.Type]
+		if !ok {
+			continue
+		}
+		ev, st := tr[0], tr[1]
+		if st == state.RANGED && animation.Get(prof.Anim).GetLen("ranged") == 0 {
+			st = state.CAST // нет анимации ranged — стреляет через cast (маг)
+		}
+		attacks[ev] = st
+		m.Set(st, statemachine.Transition{})
+		if ev == events.RANGED {
+			m.Set(state.SNEER, statemachine.Transition{}) // после выстрела всегда SNEER
+		}
+	}
+	for _, sk := range prof.Skills {
+		if sk.Type == "teleport" {
+			m.Set(state.TELEPORT, statemachine.Transition{})
+		}
+	}
 
-func newDeceased() *statemachine.Machine {
-	m := statemachine.New()
-
-	m.Set(state.CAST, statemachine.Transition{})
-	m.Set(state.MELEE, statemachine.Transition{})
-	m.Set(state.RANGED, statemachine.Transition{})
-	m.Set(state.SNEER, statemachine.Transition{})
-	m.Set(state.STAND, statemachine.Transition{
-		List: map[int]int{
-			events.CAST:   state.CAST,
-			events.RANGED: state.RANGED,
-			events.MELEE:  state.MELEE,
-		},
-	})
-	m.Set(state.IDLE, statemachine.Transition{
-		List: map[int]int{
-			events.CAST:   state.CAST,
-			events.RANGED: state.RANGED,
-			events.MELEE:  state.MELEE,
-		},
-	})
-	m.Set(state.WALK, statemachine.Transition{
-		List: map[int]int{
-			events.CAST:  state.CAST,
-			events.MELEE: state.MELEE,
-		},
-	})
-
-	return &m
-}
-
-func newMage() *statemachine.Machine {
-	m := statemachine.New()
-
-	m.Set(state.CAST, statemachine.Transition{})
-	m.Set(state.SNEER, statemachine.Transition{})
-	m.Set(state.STAND, statemachine.Transition{
-		List: map[int]int{
-			events.RANGED: state.CAST,
-		},
-	})
-	m.Set(state.IDLE, statemachine.Transition{
-		List: map[int]int{
-			events.RANGED: state.CAST,
-		},
-	})
-	m.Set(state.WALK, statemachine.Transition{
-		List: map[int]int{
-			events.RANGED: state.CAST,
-		},
-	})
-
-	return &m
-}
-
-func newRanged() *statemachine.Machine {
-	m := statemachine.New()
-
-	m.Set(state.SNEER, statemachine.Transition{})
-	m.Set(state.RANGED, statemachine.Transition{})
-	m.Set(state.STAND, statemachine.Transition{
-		List: map[int]int{
-			events.RANGED: state.RANGED,
-		},
-	})
-	m.Set(state.IDLE, statemachine.Transition{
-		List: map[int]int{
-			events.RANGED: state.RANGED,
-		},
-	})
-
-	return &m
-}
-
-func newAncient() *statemachine.Machine {
-	m := statemachine.New()
-
-	m.Set(state.SNEER, statemachine.Transition{})
-	m.Set(state.MELEE, statemachine.Transition{})
-	m.Set(state.RANGED, statemachine.Transition{})
-	m.Set(state.TELEPORT, statemachine.Transition{})
-	m.Set(state.MELEEMOVE, statemachine.Transition{})
-	m.Set(state.STAND, statemachine.Transition{
-		List: map[int]int{
-			events.RANGED:    state.RANGED,
-			events.MELEE:     state.MELEE,
-			events.TELEPORT:  state.TELEPORT,
-			events.MELEEMOVE: state.MELEEMOVE,
-		},
-	})
-	m.Set(state.IDLE, statemachine.Transition{
-		List: map[int]int{
-			events.RANGED:    state.RANGED,
-			events.MELEE:     state.MELEE,
-			events.MELEEMOVE: state.MELEEMOVE,
-		},
-	})
-	m.Set(state.WALK, statemachine.Transition{
-		List: map[int]int{
-			events.MELEE:     state.MELEE,
-			events.TELEPORT:  state.TELEPORT,
-			events.MELEEMOVE: state.MELEEMOVE,
-		},
-	})
-
+	for _, st := range []int{state.STAND, state.IDLE, state.WALK} {
+		list := make(map[int]int, len(attacks))
+		for ev, to := range attacks {
+			list[ev] = to
+		}
+		m.Set(st, statemachine.Transition{List: list})
+	}
 	return &m
 }

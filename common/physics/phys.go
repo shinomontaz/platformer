@@ -169,6 +169,7 @@ func (p *Phys) Update(dt float64, objs []common.O) {
 			}
 		}
 		p.rect = p.rect.Moved(vec)
+		p.depenetrate()
 	}
 
 	if groundVel.X != 0 || groundVel.Y != 0 {
@@ -291,4 +292,43 @@ func (p *Phys) supported() bool {
 	}
 	return math.Abs(r.Max.Y-p.rect.Min.Y) < tol &&
 		r.Min.X < p.rect.Max.X && r.Max.X > p.rect.Min.X
+}
+
+// depenetrate: если после шага тело внутри твёрдого объекта — вытолкнуть по оси наименьшего проникновения
+func (p *Phys) depenetrate() {
+	for _, o := range p.currObjs {
+		t, ok := o.(interface{ Type() int })
+		if !ok || (t.Type() != common.GROUND && t.Type() != common.BARRIER) {
+			continue // только неподвижная геометрия; объекты, черепахи и сам себя — пропускаем
+		}
+		r := o.Rect()
+		if !p.rect.Intersects(r) {
+			continue
+		}
+		ix := math.Min(p.rect.Max.X, r.Max.X) - math.Max(p.rect.Min.X, r.Min.X)
+		iy := math.Min(p.rect.Max.Y, r.Max.Y) - math.Max(p.rect.Min.Y, r.Min.Y)
+
+		if ix < iy { // по X проникли меньше — выталкиваем вбок
+			if p.rect.Center().X < r.Center().X {
+				p.rect = p.rect.Moved(pixel.V(-ix, 0))
+			} else {
+				p.rect = p.rect.Moved(pixel.V(ix, 0))
+			}
+			p.vel.X = 0
+			continue
+		}
+		if p.rect.Center().Y > r.Center().Y { // сверху — ставим на объект
+			p.rect = p.rect.Moved(pixel.V(0, iy))
+			p.isground = true
+			p.groundObj = o
+			if p.vel.Y < 0 {
+				p.vel.Y = 0
+			}
+		} else { // снизу — упёрлись головой
+			p.rect = p.rect.Moved(pixel.V(0, -iy))
+			if p.vel.Y > 0 {
+				p.vel.Y = 0
+			}
+		}
+	}
 }

@@ -11,7 +11,7 @@ permissions:
 jobs:
   assets:
     name: Build game.dat
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
     - name: Checkout code
       uses: actions/checkout@v4
@@ -25,7 +25,7 @@ jobs:
       run: go run ./tools/makedat
 
     - name: Upload game.dat to Release
-      uses: softprops/action-gh-release@v1
+      uses: softprops/action-gh-release@v2
       with:
         files: game.dat
       env:
@@ -37,12 +37,12 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [windows-latest, ubuntu-latest, macos-latest]
+        os: [windows-latest, ubuntu-22.04, macos-latest]
         include:
           - os: windows-latest
             name: win64
             ext: zip
-          - os: ubuntu-latest
+          - os: ubuntu-22.04
             name: linux-amd64
             ext: tar.gz
           - os: macos-latest
@@ -104,8 +104,27 @@ jobs:
         tar czf "platformer-${{ github.ref_name }}-${{ matrix.name }}.tar.gz" \
           platformer game.dat start.cfg runtime.cfg README.md
 
+    - name: Stage for itch (Windows)
+      if: runner.os == 'Windows'
+      shell: pwsh
+      run: |
+        New-Item -ItemType Directory dist | Out-Null
+        Copy-Item platformer.exe, game.dat, start.cfg, runtime.cfg, README.md dist/
+
+    - name: Stage for itch (Linux/macOS)
+      if: runner.os != 'Windows'
+      run: |
+        mkdir dist
+        cp platformer game.dat start.cfg runtime.cfg README.md dist/
+
+    - name: Upload itch artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: itch-${{ matrix.name }}
+        path: dist/
+
     - name: Upload to Release
-      uses: softprops/action-gh-release@v1
+      uses: softprops/action-gh-release@v2
       with:
         files: platformer-${{ github.ref_name }}-${{ matrix.name }}.${{ matrix.ext }}
         body: |
@@ -119,3 +138,32 @@ jobs:
           3. Запустите `platformer` / `platformer.exe`
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  itch:
+    name: Publish to itch.io
+    needs: build
+    runs-on: ubuntu-22.04
+    env:
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+      ITCH_GAME: cyberden/hook-tale
+    steps:
+    - name: Download builds
+      uses: actions/download-artifact@v4
+      with:
+        path: itch
+
+    - name: Install butler
+      run: |
+        curl -L -o butler.zip https://broth.itch.ovh/butler/linux-amd64/LATEST/archive/default
+        unzip -q butler.zip -d butler-bin
+        chmod +x butler-bin/butler
+        echo "$PWD/butler-bin" >> "$GITHUB_PATH"
+
+    - name: Push
+      run: |
+        # upload-artifact не сохраняет права на исполнение
+        chmod +x itch/itch-linux-amd64/platformer itch/itch-darwin-arm64/platformer
+        V="${GITHUB_REF_NAME#v}"
+        butler push itch/itch-win64         "$ITCH_GAME:windows" --userversion "$V"
+        butler push itch/itch-linux-amd64   "$ITCH_GAME:linux"   --userversion "$V"
+        butler push itch/itch-darwin-arm64  "$ITCH_GAME:mac"     --userversion "$V"
